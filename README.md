@@ -9,7 +9,12 @@ A hardware calculator implemented in VHDL for the Terasic **DE10-Standard** FPGA
 * **Result:** Up to 16 bits (maximum `99 * 99 = 9801`), displayed on `HEX3`–`HEX0` once `Enter` is pressed.
 * **Reset:** Press `ESC` on the PS/2 keyboard or `KEY1` on the board at any time to clear operands and start a new calculation.
 
-### Step-by-Step Example (`12 * 34 = 408`)
+## Video presentation
+
+https://drive.google.com/file/d/1sCLcguzRV_b-D1pm1rS7DWey8N2U9IMw/view?usp=sharing
+
+
+## Step-by-Step Example (`12 * 34 = 408`)
 
 1. Type `1`, then `2` → `HEX3`–`HEX2` show `12` (`HEX3`–`HEX0` show `1200`).
 2. Press `*` → operator is saved and input moves to Operand 2.
@@ -17,7 +22,7 @@ A hardware calculator implemented in VHDL for the Terasic **DE10-Standard** FPGA
 4. Press `Enter` → operands disappear and `HEX3`–`HEX0` show `0408`.
 5. Press `ESC` or `KEY1` → clears state and operands back to `0000`.
 
-### Display Behavior (`HEX3`–`HEX0`)
+## Display Behavior (`HEX3`–`HEX0`)
 
 | Mode / Condition | `HEX3` | `HEX2` | `HEX1` | `HEX0` | Notes |
 | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -46,4 +51,18 @@ Subsystems are verified in ModelSim / Questa before board synthesis:
 
 * **FPGA Board:** Terasic DE10-Standard (Cyclone V `5CSXFC6D6F31C6`)
 * **Software:** Intel Quartus Prime and ModelSim / Questa 
+
+## How to Run
+
+1. Open the Quartus Prime project for **`calculator_top`** targeting Cyclone V **`5CSXFC6D6F31C6`**.
+2. Verify all required source files are included in the project:
+   * `globals.vhd`, `oneshot.vhd`, `reg.vhd`
+   * `keyboard.vhd`, `scancode_decoder.vhd`
+   * `dec_shift_reg.vhd`, `bcd_to_7seg.vhd`, `dec8_to_7seg.vhd`, `dec16_to_7seg.vhd`
+   * `arithmetic_unit.vhd`, `central_logic.vhd`, `calculator_top.vhd`
+3. Confirm pin assignments in the `.qsf` file match the DE10-Standard board regarding [this pins-table](https://github.com/user-attachments/files/36292696/calculator.csv):
+4. Run **Processing → Start Compilation** 
+5. Connect a **PS/2 keyboard** to the DE10-Standard PS/2 port 
+6. Open **Tools → Programmer**, click **Auto Detect** (select `5CSXFC6D6`), attach the generated `.sof` file, and click **Start**.
+
 
