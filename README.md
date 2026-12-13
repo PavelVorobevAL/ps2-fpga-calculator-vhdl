@@ -54,7 +54,7 @@ Subsystems are verified in ModelSim / Questa before board synthesis:
 
 ## How to Run
 
-1. Open the Quartus Prime project for **`calculator_top`** targeting Cyclone V **`5CSXFC6D6F31C6`**.
+1. Open the Quartus Prime project for **`calculator.qpf`** targeting Cyclone V **`5CSXFC6D6F31C6`**.
 2. Verify all required source files are included in the project:
    * `globals.vhd`, `oneshot.vhd`, `reg.vhd`
    * `keyboard.vhd`, `scancode_decoder.vhd`
