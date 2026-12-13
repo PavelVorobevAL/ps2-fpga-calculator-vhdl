@@ -1,0 +1,101 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 2018  Intel Corporation. All rights reserved.
+# Your use of Intel Corporation's design tools, logic functions 
+# and other software and tools, and its AMPP partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Intel Program License 
+# Subscription Agreement, the Intel Quartus Prime License Agreement,
+# the Intel FPGA IP License Agreement, or other applicable license
+# agreement, including, without limitation, that your use is for
+# the sole purpose of programming logic devices manufactured by
+# Intel and sold by Intel or its authorized distributors.  Please
+# refer to the applicable agreement for further details.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime
+# Version 18.0.0 Build 614 04/24/2018 SJ Lite Edition
+# Date created = 19:34:35  November 26, 2026
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		calculator_top_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Altera recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus Prime software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name DEVICE 5CSXFC6D6F31C6
+set_global_assignment -name TOP_LEVEL_ENTITY calculator_top
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 18.0.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "19:34:35  NOVEMBER 26, 2026"
+set_global_assignment -name LAST_QUARTUS_VERSION "18.0.0 Lite Edition"
+set_global_assignment -name VHDL_FILE ../scancode_decoder.vhd
+set_global_assignment -name VHDL_FILE ../keyboard.vhd
+set_global_assignment -name VHDL_FILE ../dec_shift_reg.vhd
+set_global_assignment -name VHDL_FILE ../central_logic.vhd
+set_global_assignment -name VHDL_FILE ../arithmetic_unit.vhd
+set_global_assignment -name VHDL_FILE ../reg.vhd
+set_global_assignment -name VHDL_FILE ../oneshot.vhd
+set_global_assignment -name VHDL_FILE ../dec16_to_7seg.vhd
+set_global_assignment -name VHDL_FILE ../dec8_to_7seg.vhd
+set_global_assignment -name VHDL_FILE ../bcd_to_7seg.vhd
+set_global_assignment -name VHDL_FILE ../globals.vhd
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 256
+set_global_assignment -name VHDL_FILE calculator_top.vhd
+
+set_location_assignment PIN_AF14 -to clock
+set_location_assignment PIN_AK4 -to reset_N
+set_location_assignment PIN_AB25 -to ps2_clk
+set_location_assignment PIN_AA25 -to ps2_data
+
+set_location_assignment PIN_W17 -to hex0[0]
+set_location_assignment PIN_V18 -to hex0[1]
+set_location_assignment PIN_AG17 -to hex0[2]
+set_location_assignment PIN_AG16 -to hex0[3]
+set_location_assignment PIN_AH17 -to hex0[4]
+set_location_assignment PIN_AG18 -to hex0[5]
+set_location_assignment PIN_AH18 -to hex0[6]
+
+set_location_assignment PIN_AF16 -to hex1[0]
+set_location_assignment PIN_V16 -to hex1[1]
+set_location_assignment PIN_AE16 -to hex1[2]
+set_location_assignment PIN_AD17 -to hex1[3]
+set_location_assignment PIN_AE18 -to hex1[4]
+set_location_assignment PIN_AE17 -to hex1[5]
+set_location_assignment PIN_V17 -to hex1[6]
+
+set_location_assignment PIN_AA21 -to hex2[0]
+set_location_assignment PIN_AB17 -to hex2[1]
+set_location_assignment PIN_AA18 -to hex2[2]
+set_location_assignment PIN_Y17 -to hex2[3]
+set_location_assignment PIN_Y18 -to hex2[4]
+set_location_assignment PIN_AF18 -to hex2[5]
+set_location_assignment PIN_W16 -to hex2[6]
+
+set_location_assignment PIN_Y19 -to hex3[0]
+set_location_assignment PIN_W19 -to hex3[1]
+set_location_assignment PIN_AD19 -to hex3[2]
+set_location_assignment PIN_AA20 -to hex3[3]
+set_location_assignment PIN_AC20 -to hex3[4]
+set_location_assignment PIN_AA19 -to hex3[5]
+set_location_assignment PIN_AD20 -to hex3[6]
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

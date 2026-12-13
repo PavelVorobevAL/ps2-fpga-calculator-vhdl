@@ -1,0 +1,133 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1100mV 85C Model Setup 'clock'
+Slack : -3.990
+TNS   : -214.855
+
+Type  : Slow 1100mV 85C Model Hold 'clock'
+Slack : 0.320
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Recovery 'ps2_clk'
+Slack : -2.186
+TNS   : -2.186
+
+Type  : Slow 1100mV 85C Model Recovery 'clock'
+Slack : -0.616
+TNS   : -12.734
+
+Type  : Slow 1100mV 85C Model Removal 'clock'
+Slack : 0.856
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Removal 'ps2_clk'
+Slack : 1.414
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Minimum Pulse Width 'clock'
+Slack : -0.394
+TNS   : -41.092
+
+Type  : Slow 1100mV 85C Model Minimum Pulse Width 'ps2_clk'
+Slack : -0.394
+TNS   : -0.525
+
+Type  : Slow 1100mV 0C Model Setup 'clock'
+Slack : -4.101
+TNS   : -210.620
+
+Type  : Slow 1100mV 0C Model Hold 'clock'
+Slack : 0.201
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Recovery 'ps2_clk'
+Slack : -2.256
+TNS   : -2.256
+
+Type  : Slow 1100mV 0C Model Recovery 'clock'
+Slack : -0.525
+TNS   : -10.697
+
+Type  : Slow 1100mV 0C Model Removal 'clock'
+Slack : 0.801
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Removal 'ps2_clk'
+Slack : 1.543
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Minimum Pulse Width 'clock'
+Slack : -0.394
+TNS   : -43.462
+
+Type  : Slow 1100mV 0C Model Minimum Pulse Width 'ps2_clk'
+Slack : -0.394
+TNS   : -0.509
+
+Type  : Fast 1100mV 85C Model Setup 'clock'
+Slack : -1.690
+TNS   : -90.086
+
+Type  : Fast 1100mV 85C Model Hold 'clock'
+Slack : 0.179
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Recovery 'ps2_clk'
+Slack : -0.762
+TNS   : -0.762
+
+Type  : Fast 1100mV 85C Model Recovery 'clock'
+Slack : 0.051
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Removal 'clock'
+Slack : 0.488
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Removal 'ps2_clk'
+Slack : 0.609
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Minimum Pulse Width 'ps2_clk'
+Slack : -0.155
+TNS   : -0.155
+
+Type  : Fast 1100mV 85C Model Minimum Pulse Width 'clock'
+Slack : -0.097
+TNS   : -7.141
+
+Type  : Fast 1100mV 0C Model Setup 'clock'
+Slack : -1.426
+TNS   : -76.603
+
+Type  : Fast 1100mV 0C Model Hold 'clock'
+Slack : 0.170
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Recovery 'ps2_clk'
+Slack : -0.703
+TNS   : -0.703
+
+Type  : Fast 1100mV 0C Model Recovery 'clock'
+Slack : 0.134
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Removal 'clock'
+Slack : 0.444
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Removal 'ps2_clk'
+Slack : 0.578
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Minimum Pulse Width 'ps2_clk'
+Slack : -0.198
+TNS   : -0.198
+
+Type  : Fast 1100mV 0C Model Minimum Pulse Width 'clock'
+Slack : -0.092
+TNS   : -6.933
+
+------------------------------------------------------------

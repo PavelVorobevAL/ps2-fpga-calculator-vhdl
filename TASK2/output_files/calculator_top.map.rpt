@@ -1,0 +1,1112 @@
+Analysis & Synthesis report for calculator_top
+Tue Dec 08 18:47:24 2026
+Quartus Prime Version 18.0.0 Build 614 04/24/2018 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis DSP Block Usage Summary
+  9. State Machine - |calculator_top|central_logic:u_central|operator
+ 10. State Machine - |calculator_top|central_logic:u_central|state
+ 11. State Machine - |calculator_top|scancode_decoder:u_decoder|keyevent
+ 12. State Machine - |calculator_top|scancode_decoder:u_decoder|state
+ 13. State Machine - |calculator_top|keyboard:u_keyboard|state
+ 14. Registers Removed During Synthesis
+ 15. General Register Statistics
+ 16. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 17. Parameter Settings for User Entity Instance: central_logic:u_central|dec_shift_reg:u_op1
+ 18. Parameter Settings for User Entity Instance: central_logic:u_central|dec_shift_reg:u_op1|reg:u_reg
+ 19. Parameter Settings for User Entity Instance: central_logic:u_central|dec_shift_reg:u_op2
+ 20. Parameter Settings for User Entity Instance: central_logic:u_central|dec_shift_reg:u_op2|reg:u_reg
+ 21. Parameter Settings for Inferred Entity Instance: dec8_to_7seg:u_dec_op1|lpm_divide:Div0
+ 22. Parameter Settings for Inferred Entity Instance: dec8_to_7seg:u_dec_op1|lpm_divide:Mod1
+ 23. Parameter Settings for Inferred Entity Instance: central_logic:u_central|arithmetic_unit:u_arith|lpm_divide:Div0
+ 24. Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|lpm_divide:Div0
+ 25. Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|lpm_divide:Mod0
+ 26. Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Div0
+ 27. Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Mod1
+ 28. Parameter Settings for Inferred Entity Instance: dec8_to_7seg:u_dec_op1|lpm_divide:Mod0
+ 29. Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Mod0
+ 30. Parameter Settings for Inferred Entity Instance: dec8_to_7seg:u_dec_op2|lpm_divide:Div0
+ 31. Parameter Settings for Inferred Entity Instance: dec8_to_7seg:u_dec_op2|lpm_divide:Mod1
+ 32. Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|lpm_divide:Mod1
+ 33. Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Div0
+ 34. Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Mod1
+ 35. Parameter Settings for Inferred Entity Instance: dec8_to_7seg:u_dec_op2|lpm_divide:Mod0
+ 36. Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Mod0
+ 37. Port Connectivity Checks: "central_logic:u_central|dec_shift_reg:u_op2"
+ 38. Port Connectivity Checks: "central_logic:u_central|dec_shift_reg:u_op1"
+ 39. Post-Synthesis Netlist Statistics for Top Partition
+ 40. Elapsed Time Per Partition
+ 41. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2018  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details.
+
+
+
++-------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                  ;
++---------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Tue Dec 08 18:47:24 2026       ;
+; Quartus Prime Version           ; 18.0.0 Build 614 04/24/2018 SJ Lite Edition ;
+; Revision Name                   ; calculator_top                              ;
+; Top-level Entity Name           ; calculator_top                              ;
+; Family                          ; Cyclone V                                   ;
+; Logic utilization (in ALMs)     ; N/A                                         ;
+; Total registers                 ; 65                                          ;
+; Total pins                      ; 32                                          ;
+; Total virtual pins              ; 0                                           ;
+; Total block memory bits         ; 0                                           ;
+; Total DSP Blocks                ; 1                                           ;
+; Total HSSI RX PCSs              ; 0                                           ;
+; Total HSSI PMA RX Deserializers ; 0                                           ;
+; Total HSSI TX PCSs              ; 0                                           ;
+; Total HSSI PMA TX Serializers   ; 0                                           ;
+; Total PLLs                      ; 0                                           ;
+; Total DLLs                      ; 0                                           ;
++---------------------------------+---------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CSXFC6D6F31C6     ;                    ;
+; Top-level entity name                                                           ; calculator_top     ; calculator_top     ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 16          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 16          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
+;     Processor 3            ;   0.0%      ;
+;     Processor 4            ;   0.0%      ;
+;     Processor 5            ;   0.0%      ;
+;     Processor 6            ;   0.0%      ;
+;     Processor 7            ;   0.0%      ;
+;     Processor 8            ;   0.0%      ;
+;     Processors 9-16        ;   0.0%      ;
++----------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                           ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                       ; Library ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------------------------------+---------+
+; ../scancode_decoder.vhd          ; yes             ; User VHDL File               ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/scancode_decoder.vhd             ;         ;
+; ../keyboard.vhd                  ; yes             ; User VHDL File               ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/keyboard.vhd                     ;         ;
+; ../dec_shift_reg.vhd             ; yes             ; User VHDL File               ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec_shift_reg.vhd                ;         ;
+; ../central_logic.vhd             ; yes             ; User VHDL File               ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/central_logic.vhd                ;         ;
+; ../arithmetic_unit.vhd           ; yes             ; User VHDL File               ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/arithmetic_unit.vhd              ;         ;
+; ../reg.vhd                       ; yes             ; User VHDL File               ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/reg.vhd                          ;         ;
+; ../oneshot.vhd                   ; yes             ; User VHDL File               ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/oneshot.vhd                      ;         ;
+; ../dec16_to_7seg.vhd             ; yes             ; User VHDL File               ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec16_to_7seg.vhd                ;         ;
+; ../dec8_to_7seg.vhd              ; yes             ; User VHDL File               ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd                 ;         ;
+; ../bcd_to_7seg.vhd               ; yes             ; User VHDL File               ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/bcd_to_7seg.vhd                  ;         ;
+; ../globals.vhd                   ; yes             ; User VHDL File               ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/globals.vhd                      ;         ;
+; calculator_top.vhd               ; yes             ; User VHDL File               ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/calculator_top.vhd         ;         ;
+; lpm_divide.tdf                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.0/quartus/libraries/megafunctions/lpm_divide.tdf                              ;         ;
+; abs_divider.inc                  ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.0/quartus/libraries/megafunctions/abs_divider.inc                             ;         ;
+; sign_div_unsign.inc              ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.0/quartus/libraries/megafunctions/sign_div_unsign.inc                         ;         ;
+; aglobal180.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.0/quartus/libraries/megafunctions/aglobal180.inc                              ;         ;
+; db/lpm_divide_5am.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/lpm_divide_5am.tdf      ;         ;
+; db/sign_div_unsign_bkh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/sign_div_unsign_bkh.tdf ;         ;
+; db/alt_u_div_sse.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/alt_u_div_sse.tdf       ;         ;
+; db/lpm_divide_c2m.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/lpm_divide_c2m.tdf      ;         ;
+; db/sign_div_unsign_fkh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/sign_div_unsign_fkh.tdf ;         ;
+; db/alt_u_div_4te.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/alt_u_div_4te.tdf       ;         ;
+; db/lpm_divide_9am.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/lpm_divide_9am.tdf      ;         ;
+; db/lpm_divide_nbm.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/lpm_divide_nbm.tdf      ;         ;
+; db/sign_div_unsign_tlh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/sign_div_unsign_tlh.tdf ;         ;
+; db/alt_u_div_00f.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/alt_u_div_00f.tdf       ;         ;
+; db/lpm_divide_a5m.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/lpm_divide_a5m.tdf      ;         ;
+; db/sign_div_unsign_dnh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/sign_div_unsign_dnh.tdf ;         ;
+; db/alt_u_div_03f.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/alt_u_div_03f.tdf       ;         ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------------------------------+---------+
+
+
++-----------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary               ;
++---------------------------------------------+-------------+
+; Resource                                    ; Usage       ;
++---------------------------------------------+-------------+
+; Estimate of Logic utilization (ALMs needed) ; 850         ;
+;                                             ;             ;
+; Combinational ALUT usage for logic          ; 1666        ;
+;     -- 7 input functions                    ; 1           ;
+;     -- 6 input functions                    ; 30          ;
+;     -- 5 input functions                    ; 77          ;
+;     -- 4 input functions                    ; 426         ;
+;     -- <=3 input functions                  ; 1132        ;
+;                                             ;             ;
+; Dedicated logic registers                   ; 65          ;
+;                                             ;             ;
+; I/O pins                                    ; 32          ;
+;                                             ;             ;
+; Total DSP Blocks                            ; 1           ;
+;                                             ;             ;
+; Maximum fan-out node                        ; clock~input ;
+; Maximum fan-out                             ; 64          ;
+; Total fan-out                               ; 5567        ;
+; Average fan-out                             ; 3.10        ;
++---------------------------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                                          ;
++----------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; Compilation Hierarchy Node                   ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                                             ; Entity Name         ; Library Name ;
++----------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; |calculator_top                              ; 1666 (30)           ; 65 (0)                    ; 0                 ; 1          ; 32   ; 0            ; |calculator_top                                                                                                                                                 ; calculator_top      ; work         ;
+;    |central_logic:u_central|                 ; 197 (12)            ; 24 (8)                    ; 0                 ; 1          ; 0    ; 0            ; |calculator_top|central_logic:u_central                                                                                                                         ; central_logic       ; work         ;
+;       |arithmetic_unit:u_arith|              ; 139 (61)            ; 0 (0)                     ; 0                 ; 1          ; 0    ; 0            ; |calculator_top|central_logic:u_central|arithmetic_unit:u_arith                                                                                                 ; arithmetic_unit     ; work         ;
+;          |lpm_divide:Div0|                   ; 78 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|central_logic:u_central|arithmetic_unit:u_arith|lpm_divide:Div0                                                                                 ; lpm_divide          ; work         ;
+;             |lpm_divide_9am:auto_generated|  ; 78 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|central_logic:u_central|arithmetic_unit:u_arith|lpm_divide:Div0|lpm_divide_9am:auto_generated                                                   ; lpm_divide_9am      ; work         ;
+;                |sign_div_unsign_fkh:divider| ; 78 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|central_logic:u_central|arithmetic_unit:u_arith|lpm_divide:Div0|lpm_divide_9am:auto_generated|sign_div_unsign_fkh:divider                       ; sign_div_unsign_fkh ; work         ;
+;                   |alt_u_div_4te:divider|    ; 78 (78)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|central_logic:u_central|arithmetic_unit:u_arith|lpm_divide:Div0|lpm_divide_9am:auto_generated|sign_div_unsign_fkh:divider|alt_u_div_4te:divider ; alt_u_div_4te       ; work         ;
+;       |dec_shift_reg:u_op1|                  ; 23 (20)             ; 8 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|central_logic:u_central|dec_shift_reg:u_op1                                                                                                     ; dec_shift_reg       ; work         ;
+;          |reg:u_reg|                         ; 3 (3)               ; 8 (8)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|central_logic:u_central|dec_shift_reg:u_op1|reg:u_reg                                                                                           ; reg                 ; work         ;
+;       |dec_shift_reg:u_op2|                  ; 23 (20)             ; 8 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|central_logic:u_central|dec_shift_reg:u_op2                                                                                                     ; dec_shift_reg       ; work         ;
+;          |reg:u_reg|                         ; 3 (3)               ; 8 (8)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|central_logic:u_central|dec_shift_reg:u_op2|reg:u_reg                                                                                           ; reg                 ; work         ;
+;    |dec16_to_7seg:u_dec_res|                 ; 1047 (0)            ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res                                                                                                                         ; dec16_to_7seg       ; work         ;
+;       |dec8_to_7seg:u_high|                  ; 178 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high                                                                                                     ; dec8_to_7seg        ; work         ;
+;          |bcd_to_7seg:u_h|                   ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|bcd_to_7seg:u_h                                                                                     ; bcd_to_7seg         ; work         ;
+;          |bcd_to_7seg:u_l|                   ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|bcd_to_7seg:u_l                                                                                     ; bcd_to_7seg         ; work         ;
+;          |lpm_divide:Div0|                   ; 47 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Div0                                                                                     ; lpm_divide          ; work         ;
+;             |lpm_divide_5am:auto_generated|  ; 47 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Div0|lpm_divide_5am:auto_generated                                                       ; lpm_divide_5am      ; work         ;
+;                |sign_div_unsign_bkh:divider| ; 47 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Div0|lpm_divide_5am:auto_generated|sign_div_unsign_bkh:divider                           ; sign_div_unsign_bkh ; work         ;
+;                   |alt_u_div_sse:divider|    ; 47 (47)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Div0|lpm_divide_5am:auto_generated|sign_div_unsign_bkh:divider|alt_u_div_sse:divider     ; alt_u_div_sse       ; work         ;
+;          |lpm_divide:Mod0|                   ; 67 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Mod0                                                                                     ; lpm_divide          ; work         ;
+;             |lpm_divide_c2m:auto_generated|  ; 67 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Mod0|lpm_divide_c2m:auto_generated                                                       ; lpm_divide_c2m      ; work         ;
+;                |sign_div_unsign_fkh:divider| ; 67 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Mod0|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider                           ; sign_div_unsign_fkh ; work         ;
+;                   |alt_u_div_4te:divider|    ; 67 (67)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Mod0|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider|alt_u_div_4te:divider     ; alt_u_div_4te       ; work         ;
+;          |lpm_divide:Mod1|                   ; 50 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Mod1                                                                                     ; lpm_divide          ; work         ;
+;             |lpm_divide_c2m:auto_generated|  ; 50 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Mod1|lpm_divide_c2m:auto_generated                                                       ; lpm_divide_c2m      ; work         ;
+;                |sign_div_unsign_fkh:divider| ; 50 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Mod1|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider                           ; sign_div_unsign_fkh ; work         ;
+;                   |alt_u_div_4te:divider|    ; 50 (50)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Mod1|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider|alt_u_div_4te:divider     ; alt_u_div_4te       ; work         ;
+;       |dec8_to_7seg:u_low|                   ; 178 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low                                                                                                      ; dec8_to_7seg        ; work         ;
+;          |bcd_to_7seg:u_h|                   ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|bcd_to_7seg:u_h                                                                                      ; bcd_to_7seg         ; work         ;
+;          |bcd_to_7seg:u_l|                   ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|bcd_to_7seg:u_l                                                                                      ; bcd_to_7seg         ; work         ;
+;          |lpm_divide:Div0|                   ; 47 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Div0                                                                                      ; lpm_divide          ; work         ;
+;             |lpm_divide_5am:auto_generated|  ; 47 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Div0|lpm_divide_5am:auto_generated                                                        ; lpm_divide_5am      ; work         ;
+;                |sign_div_unsign_bkh:divider| ; 47 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Div0|lpm_divide_5am:auto_generated|sign_div_unsign_bkh:divider                            ; sign_div_unsign_bkh ; work         ;
+;                   |alt_u_div_sse:divider|    ; 47 (47)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Div0|lpm_divide_5am:auto_generated|sign_div_unsign_bkh:divider|alt_u_div_sse:divider      ; alt_u_div_sse       ; work         ;
+;          |lpm_divide:Mod0|                   ; 67 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Mod0                                                                                      ; lpm_divide          ; work         ;
+;             |lpm_divide_c2m:auto_generated|  ; 67 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Mod0|lpm_divide_c2m:auto_generated                                                        ; lpm_divide_c2m      ; work         ;
+;                |sign_div_unsign_fkh:divider| ; 67 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Mod0|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider                            ; sign_div_unsign_fkh ; work         ;
+;                   |alt_u_div_4te:divider|    ; 67 (67)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Mod0|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider|alt_u_div_4te:divider      ; alt_u_div_4te       ; work         ;
+;          |lpm_divide:Mod1|                   ; 50 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Mod1                                                                                      ; lpm_divide          ; work         ;
+;             |lpm_divide_c2m:auto_generated|  ; 50 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Mod1|lpm_divide_c2m:auto_generated                                                        ; lpm_divide_c2m      ; work         ;
+;                |sign_div_unsign_fkh:divider| ; 50 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Mod1|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider                            ; sign_div_unsign_fkh ; work         ;
+;                   |alt_u_div_4te:divider|    ; 50 (50)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Mod1|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider|alt_u_div_4te:divider      ; alt_u_div_4te       ; work         ;
+;       |lpm_divide:Div0|                      ; 173 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|lpm_divide:Div0                                                                                                         ; lpm_divide          ; work         ;
+;          |lpm_divide_nbm:auto_generated|     ; 173 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|lpm_divide:Div0|lpm_divide_nbm:auto_generated                                                                           ; lpm_divide_nbm      ; work         ;
+;             |sign_div_unsign_tlh:divider|    ; 173 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|lpm_divide:Div0|lpm_divide_nbm:auto_generated|sign_div_unsign_tlh:divider                                               ; sign_div_unsign_tlh ; work         ;
+;                |alt_u_div_00f:divider|       ; 173 (173)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|lpm_divide:Div0|lpm_divide_nbm:auto_generated|sign_div_unsign_tlh:divider|alt_u_div_00f:divider                         ; alt_u_div_00f       ; work         ;
+;       |lpm_divide:Mod0|                      ; 232 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|lpm_divide:Mod0                                                                                                         ; lpm_divide          ; work         ;
+;          |lpm_divide_a5m:auto_generated|     ; 232 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|lpm_divide:Mod0|lpm_divide_a5m:auto_generated                                                                           ; lpm_divide_a5m      ; work         ;
+;             |sign_div_unsign_dnh:divider|    ; 232 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|lpm_divide:Mod0|lpm_divide_a5m:auto_generated|sign_div_unsign_dnh:divider                                               ; sign_div_unsign_dnh ; work         ;
+;                |alt_u_div_03f:divider|       ; 232 (232)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|lpm_divide:Mod0|lpm_divide_a5m:auto_generated|sign_div_unsign_dnh:divider|alt_u_div_03f:divider                         ; alt_u_div_03f       ; work         ;
+;       |lpm_divide:Mod1|                      ; 286 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|lpm_divide:Mod1                                                                                                         ; lpm_divide          ; work         ;
+;          |lpm_divide_a5m:auto_generated|     ; 286 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|lpm_divide:Mod1|lpm_divide_a5m:auto_generated                                                                           ; lpm_divide_a5m      ; work         ;
+;             |sign_div_unsign_dnh:divider|    ; 286 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|lpm_divide:Mod1|lpm_divide_a5m:auto_generated|sign_div_unsign_dnh:divider                                               ; sign_div_unsign_dnh ; work         ;
+;                |alt_u_div_03f:divider|       ; 286 (286)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec16_to_7seg:u_dec_res|lpm_divide:Mod1|lpm_divide_a5m:auto_generated|sign_div_unsign_dnh:divider|alt_u_div_03f:divider                         ; alt_u_div_03f       ; work         ;
+;    |dec8_to_7seg:u_dec_op1|                  ; 178 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op1                                                                                                                          ; dec8_to_7seg        ; work         ;
+;       |bcd_to_7seg:u_h|                      ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op1|bcd_to_7seg:u_h                                                                                                          ; bcd_to_7seg         ; work         ;
+;       |bcd_to_7seg:u_l|                      ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op1|bcd_to_7seg:u_l                                                                                                          ; bcd_to_7seg         ; work         ;
+;       |lpm_divide:Div0|                      ; 49 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op1|lpm_divide:Div0                                                                                                          ; lpm_divide          ; work         ;
+;          |lpm_divide_5am:auto_generated|     ; 49 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op1|lpm_divide:Div0|lpm_divide_5am:auto_generated                                                                            ; lpm_divide_5am      ; work         ;
+;             |sign_div_unsign_bkh:divider|    ; 49 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op1|lpm_divide:Div0|lpm_divide_5am:auto_generated|sign_div_unsign_bkh:divider                                                ; sign_div_unsign_bkh ; work         ;
+;                |alt_u_div_sse:divider|       ; 49 (49)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op1|lpm_divide:Div0|lpm_divide_5am:auto_generated|sign_div_unsign_bkh:divider|alt_u_div_sse:divider                          ; alt_u_div_sse       ; work         ;
+;       |lpm_divide:Mod0|                      ; 67 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op1|lpm_divide:Mod0                                                                                                          ; lpm_divide          ; work         ;
+;          |lpm_divide_c2m:auto_generated|     ; 67 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op1|lpm_divide:Mod0|lpm_divide_c2m:auto_generated                                                                            ; lpm_divide_c2m      ; work         ;
+;             |sign_div_unsign_fkh:divider|    ; 67 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op1|lpm_divide:Mod0|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider                                                ; sign_div_unsign_fkh ; work         ;
+;                |alt_u_div_4te:divider|       ; 67 (67)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op1|lpm_divide:Mod0|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider|alt_u_div_4te:divider                          ; alt_u_div_4te       ; work         ;
+;       |lpm_divide:Mod1|                      ; 48 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op1|lpm_divide:Mod1                                                                                                          ; lpm_divide          ; work         ;
+;          |lpm_divide_c2m:auto_generated|     ; 48 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op1|lpm_divide:Mod1|lpm_divide_c2m:auto_generated                                                                            ; lpm_divide_c2m      ; work         ;
+;             |sign_div_unsign_fkh:divider|    ; 48 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op1|lpm_divide:Mod1|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider                                                ; sign_div_unsign_fkh ; work         ;
+;                |alt_u_div_4te:divider|       ; 48 (48)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op1|lpm_divide:Mod1|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider|alt_u_div_4te:divider                          ; alt_u_div_4te       ; work         ;
+;    |dec8_to_7seg:u_dec_op2|                  ; 178 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op2                                                                                                                          ; dec8_to_7seg        ; work         ;
+;       |bcd_to_7seg:u_h|                      ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op2|bcd_to_7seg:u_h                                                                                                          ; bcd_to_7seg         ; work         ;
+;       |bcd_to_7seg:u_l|                      ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op2|bcd_to_7seg:u_l                                                                                                          ; bcd_to_7seg         ; work         ;
+;       |lpm_divide:Div0|                      ; 49 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op2|lpm_divide:Div0                                                                                                          ; lpm_divide          ; work         ;
+;          |lpm_divide_5am:auto_generated|     ; 49 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op2|lpm_divide:Div0|lpm_divide_5am:auto_generated                                                                            ; lpm_divide_5am      ; work         ;
+;             |sign_div_unsign_bkh:divider|    ; 49 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op2|lpm_divide:Div0|lpm_divide_5am:auto_generated|sign_div_unsign_bkh:divider                                                ; sign_div_unsign_bkh ; work         ;
+;                |alt_u_div_sse:divider|       ; 49 (49)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op2|lpm_divide:Div0|lpm_divide_5am:auto_generated|sign_div_unsign_bkh:divider|alt_u_div_sse:divider                          ; alt_u_div_sse       ; work         ;
+;       |lpm_divide:Mod0|                      ; 67 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op2|lpm_divide:Mod0                                                                                                          ; lpm_divide          ; work         ;
+;          |lpm_divide_c2m:auto_generated|     ; 67 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op2|lpm_divide:Mod0|lpm_divide_c2m:auto_generated                                                                            ; lpm_divide_c2m      ; work         ;
+;             |sign_div_unsign_fkh:divider|    ; 67 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op2|lpm_divide:Mod0|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider                                                ; sign_div_unsign_fkh ; work         ;
+;                |alt_u_div_4te:divider|       ; 67 (67)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op2|lpm_divide:Mod0|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider|alt_u_div_4te:divider                          ; alt_u_div_4te       ; work         ;
+;       |lpm_divide:Mod1|                      ; 48 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op2|lpm_divide:Mod1                                                                                                          ; lpm_divide          ; work         ;
+;          |lpm_divide_c2m:auto_generated|     ; 48 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op2|lpm_divide:Mod1|lpm_divide_c2m:auto_generated                                                                            ; lpm_divide_c2m      ; work         ;
+;             |sign_div_unsign_fkh:divider|    ; 48 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op2|lpm_divide:Mod1|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider                                                ; sign_div_unsign_fkh ; work         ;
+;                |alt_u_div_4te:divider|       ; 48 (48)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|dec8_to_7seg:u_dec_op2|lpm_divide:Mod1|lpm_divide_c2m:auto_generated|sign_div_unsign_fkh:divider|alt_u_div_4te:divider                          ; alt_u_div_4te       ; work         ;
+;    |keyboard:u_keyboard|                     ; 15 (14)             ; 27 (25)                   ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|keyboard:u_keyboard                                                                                                                             ; keyboard            ; work         ;
+;       |oneshot:u_oneshot|                    ; 1 (1)               ; 2 (2)                     ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|keyboard:u_keyboard|oneshot:u_oneshot                                                                                                           ; oneshot             ; work         ;
+;    |scancode_decoder:u_decoder|              ; 21 (21)             ; 14 (14)                   ; 0                 ; 0          ; 0    ; 0            ; |calculator_top|scancode_decoder:u_decoder                                                                                                                      ; scancode_decoder    ; work         ;
++----------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-----------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary  ;
++---------------------------------+-------------+
+; Statistic                       ; Number Used ;
++---------------------------------+-------------+
+; Independent 9x9                 ; 1           ;
+; Total number of DSP blocks      ; 1           ;
+;                                 ;             ;
+; Fixed Point Unsigned Multiplier ; 1           ;
++---------------------------------+-------------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------+
+; State Machine - |calculator_top|central_logic:u_central|operator         ;
++--------------+--------------+--------------+--------------+--------------+
+; Name         ; operator.DIV ; operator.MUL ; operator.SUB ; operator.ADD ;
++--------------+--------------+--------------+--------------+--------------+
+; operator.ADD ; 0            ; 0            ; 0            ; 0            ;
+; operator.SUB ; 0            ; 0            ; 1            ; 1            ;
+; operator.MUL ; 0            ; 1            ; 0            ; 1            ;
+; operator.DIV ; 1            ; 0            ; 0            ; 1            ;
++--------------+--------------+--------------+--------------+--------------+
+
+
+Encoding Type:  One-Hot
++---------------------------------------------------------------------------------------+
+; State Machine - |calculator_top|central_logic:u_central|state                         ;
++-----------------+----------------+----------------+-----------------+-----------------+
+; Name            ; state.DO_RESET ; state.FINISHED ; state.INPUT_OP2 ; state.INPUT_OP1 ;
++-----------------+----------------+----------------+-----------------+-----------------+
+; state.INPUT_OP1 ; 0              ; 0              ; 0               ; 0               ;
+; state.INPUT_OP2 ; 0              ; 0              ; 1               ; 1               ;
+; state.FINISHED  ; 0              ; 1              ; 0               ; 1               ;
+; state.DO_RESET  ; 1              ; 0              ; 0               ; 1               ;
++-----------------+----------------+----------------+-----------------+-----------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |calculator_top|scancode_decoder:u_decoder|keyevent                                                                                                                                                          ;
++-------------------------+-------------------------+-------------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+------------------------+
+; Name                    ; keyevent.KEY_RESET~reg0 ; keyevent.KEY_ENTER~reg0 ; keyevent.KEY_DIV~reg0 ; keyevent.KEY_MUL~reg0 ; keyevent.KEY_SUB~reg0 ; keyevent.KEY_ADD~reg0 ; keyevent.KEY_NUM~reg0 ; keyevent.KEY_NONE~reg0 ;
++-------------------------+-------------------------+-------------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+------------------------+
+; keyevent.KEY_NONE~reg0  ; 0                       ; 0                       ; 0                     ; 0                     ; 0                     ; 0                     ; 0                     ; 0                      ;
+; keyevent.KEY_NUM~reg0   ; 0                       ; 0                       ; 0                     ; 0                     ; 0                     ; 0                     ; 1                     ; 1                      ;
+; keyevent.KEY_ADD~reg0   ; 0                       ; 0                       ; 0                     ; 0                     ; 0                     ; 1                     ; 0                     ; 1                      ;
+; keyevent.KEY_SUB~reg0   ; 0                       ; 0                       ; 0                     ; 0                     ; 1                     ; 0                     ; 0                     ; 1                      ;
+; keyevent.KEY_MUL~reg0   ; 0                       ; 0                       ; 0                     ; 1                     ; 0                     ; 0                     ; 0                     ; 1                      ;
+; keyevent.KEY_DIV~reg0   ; 0                       ; 0                       ; 1                     ; 0                     ; 0                     ; 0                     ; 0                     ; 1                      ;
+; keyevent.KEY_ENTER~reg0 ; 0                       ; 1                       ; 0                     ; 0                     ; 0                     ; 0                     ; 0                     ; 1                      ;
+; keyevent.KEY_RESET~reg0 ; 1                       ; 0                       ; 0                     ; 0                     ; 0                     ; 0                     ; 0                     ; 1                      ;
++-------------------------+-------------------------+-------------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+------------------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------+
+; State Machine - |calculator_top|scancode_decoder:u_decoder|state ;
++------------------+------------------+--------------+-------------+
+; Name             ; state.BREAK_CODE ; state.ESCAPE ; state.IDLE  ;
++------------------+------------------+--------------+-------------+
+; state.IDLE       ; 0                ; 0            ; 0           ;
+; state.ESCAPE     ; 0                ; 1            ; 1           ;
+; state.BREAK_CODE ; 1                ; 0            ; 1           ;
++------------------+------------------+--------------+-------------+
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------------------------+
+; State Machine - |calculator_top|keyboard:u_keyboard|state                  ;
++-----------------+------------+--------------+-----------------+------------+
+; Name            ; state.STOP ; state.PARITY ; state.DATA_BITS ; state.IDLE ;
++-----------------+------------+--------------+-----------------+------------+
+; state.IDLE      ; 0          ; 0            ; 0               ; 0          ;
+; state.DATA_BITS ; 0          ; 0            ; 1               ; 1          ;
+; state.PARITY    ; 0          ; 1            ; 0               ; 1          ;
+; state.STOP      ; 1          ; 0            ; 0               ; 1          ;
++-----------------+------------+--------------+-----------------+------------+
+
+
++-----------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                            ;
++---------------------------------------------------+-------------------------------------------+
+; Register name                                     ; Reason for Removal                        ;
++---------------------------------------------------+-------------------------------------------+
+; scancode_decoder:u_decoder|keyevent.KEY_NONE~reg0 ; Lost fanout                               ;
+; central_logic:u_central|state.DO_RESET            ; Merged with central_logic:u_central|clear ;
+; scancode_decoder:u_decoder|state.BREAK_CODE       ; Lost fanout                               ;
+; Total Number of Removed Registers = 3             ;                                           ;
++---------------------------------------------------+-------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 65    ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 65    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 53    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                          ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------+
+; 5:1                ; 3 bits    ; 9 LEs         ; 3 LEs                ; 6 LEs                  ; Yes        ; |calculator_top|keyboard:u_keyboard|bit_count[0]                          ;
+; 3:1                ; 14 bits   ; 28 LEs        ; 28 LEs               ; 0 LEs                  ; No         ; |calculator_top|seg0[0]                                                   ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |calculator_top|scancode_decoder:u_decoder|next_keytrigger                ;
+; 4:1                ; 14 bits   ; 28 LEs        ; 28 LEs               ; 0 LEs                  ; No         ; |calculator_top|seg2[6]                                                   ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |calculator_top|central_logic:u_central|arithmetic_unit:u_arith|Selector4 ;
+; 7:1                ; 4 bits    ; 16 LEs        ; 12 LEs               ; 4 LEs                  ; No         ; |calculator_top|central_logic:u_central|next_state.DO_RESET               ;
+; 7:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; No         ; |calculator_top|keyboard:u_keyboard|next_state.IDLE                       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: central_logic:u_central|dec_shift_reg:u_op1 ;
++----------------+-------+-----------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                            ;
++----------------+-------+-----------------------------------------------------------------+
+; n              ; 8     ; Signed Integer                                                  ;
++----------------+-------+-----------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: central_logic:u_central|dec_shift_reg:u_op1|reg:u_reg ;
++----------------+-------+---------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                      ;
++----------------+-------+---------------------------------------------------------------------------+
+; width          ; 8     ; Signed Integer                                                            ;
++----------------+-------+---------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: central_logic:u_central|dec_shift_reg:u_op2 ;
++----------------+-------+-----------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                            ;
++----------------+-------+-----------------------------------------------------------------+
+; n              ; 8     ; Signed Integer                                                  ;
++----------------+-------+-----------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: central_logic:u_central|dec_shift_reg:u_op2|reg:u_reg ;
++----------------+-------+---------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                      ;
++----------------+-------+---------------------------------------------------------------------------+
+; width          ; 8     ; Signed Integer                                                            ;
++----------------+-------+---------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dec8_to_7seg:u_dec_op1|lpm_divide:Div0 ;
++------------------------+----------------+-----------------------------------------------+
+; Parameter Name         ; Value          ; Type                                          ;
++------------------------+----------------+-----------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                       ;
+; LPM_WIDTHD             ; 4              ; Untyped                                       ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_PIPELINE           ; 0              ; Untyped                                       ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                       ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                       ;
+; CBXI_PARAMETER         ; lpm_divide_5am ; Untyped                                       ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                       ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                       ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                    ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                  ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                  ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                ;
++------------------------+----------------+-----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dec8_to_7seg:u_dec_op1|lpm_divide:Mod1 ;
++------------------------+----------------+-----------------------------------------------+
+; Parameter Name         ; Value          ; Type                                          ;
++------------------------+----------------+-----------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                       ;
+; LPM_WIDTHD             ; 8              ; Untyped                                       ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_PIPELINE           ; 0              ; Untyped                                       ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                       ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                       ;
+; CBXI_PARAMETER         ; lpm_divide_c2m ; Untyped                                       ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                       ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                       ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                    ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                  ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                  ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                ;
++------------------------+----------------+-----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: central_logic:u_central|arithmetic_unit:u_arith|lpm_divide:Div0 ;
++------------------------+----------------+------------------------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                                   ;
++------------------------+----------------+------------------------------------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                                                ;
+; LPM_WIDTHD             ; 8              ; Untyped                                                                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                                                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                                                ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                                                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                                ;
+; CBXI_PARAMETER         ; lpm_divide_9am ; Untyped                                                                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                                             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                                           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                                           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                                         ;
++------------------------+----------------+------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|lpm_divide:Div0 ;
++------------------------+----------------+------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                           ;
++------------------------+----------------+------------------------------------------------+
+; LPM_WIDTHN             ; 16             ; Untyped                                        ;
+; LPM_WIDTHD             ; 7              ; Untyped                                        ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                        ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                        ;
+; LPM_PIPELINE           ; 0              ; Untyped                                        ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                        ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                        ;
+; CBXI_PARAMETER         ; lpm_divide_nbm ; Untyped                                        ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                        ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                        ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                     ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                   ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                   ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                 ;
++------------------------+----------------+------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|lpm_divide:Mod0 ;
++------------------------+----------------+------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                           ;
++------------------------+----------------+------------------------------------------------+
+; LPM_WIDTHN             ; 16             ; Untyped                                        ;
+; LPM_WIDTHD             ; 16             ; Untyped                                        ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                        ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                        ;
+; LPM_PIPELINE           ; 0              ; Untyped                                        ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                        ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                        ;
+; CBXI_PARAMETER         ; lpm_divide_a5m ; Untyped                                        ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                        ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                        ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                     ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                   ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                   ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                 ;
++------------------------+----------------+------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Div0 ;
++------------------------+----------------+--------------------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                               ;
++------------------------+----------------+--------------------------------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                                            ;
+; LPM_WIDTHD             ; 4              ; Untyped                                                            ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                                            ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                                            ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                            ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                                            ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                            ;
+; CBXI_PARAMETER         ; lpm_divide_5am ; Untyped                                                            ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                            ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                            ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                                         ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                                       ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                                       ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                                     ;
++------------------------+----------------+--------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Mod1 ;
++------------------------+----------------+--------------------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                               ;
++------------------------+----------------+--------------------------------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                                            ;
+; LPM_WIDTHD             ; 8              ; Untyped                                                            ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                                            ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                                            ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                            ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                                            ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                            ;
+; CBXI_PARAMETER         ; lpm_divide_c2m ; Untyped                                                            ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                            ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                            ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                                         ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                                       ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                                       ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                                     ;
++------------------------+----------------+--------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dec8_to_7seg:u_dec_op1|lpm_divide:Mod0 ;
++------------------------+----------------+-----------------------------------------------+
+; Parameter Name         ; Value          ; Type                                          ;
++------------------------+----------------+-----------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                       ;
+; LPM_WIDTHD             ; 8              ; Untyped                                       ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_PIPELINE           ; 0              ; Untyped                                       ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                       ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                       ;
+; CBXI_PARAMETER         ; lpm_divide_c2m ; Untyped                                       ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                       ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                       ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                    ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                  ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                  ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                ;
++------------------------+----------------+-----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|lpm_divide:Mod0 ;
++------------------------+----------------+--------------------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                               ;
++------------------------+----------------+--------------------------------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                                            ;
+; LPM_WIDTHD             ; 8              ; Untyped                                                            ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                                            ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                                            ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                            ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                                            ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                            ;
+; CBXI_PARAMETER         ; lpm_divide_c2m ; Untyped                                                            ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                            ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                            ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                                         ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                                       ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                                       ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                                     ;
++------------------------+----------------+--------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dec8_to_7seg:u_dec_op2|lpm_divide:Div0 ;
++------------------------+----------------+-----------------------------------------------+
+; Parameter Name         ; Value          ; Type                                          ;
++------------------------+----------------+-----------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                       ;
+; LPM_WIDTHD             ; 4              ; Untyped                                       ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_PIPELINE           ; 0              ; Untyped                                       ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                       ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                       ;
+; CBXI_PARAMETER         ; lpm_divide_5am ; Untyped                                       ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                       ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                       ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                    ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                  ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                  ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                ;
++------------------------+----------------+-----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dec8_to_7seg:u_dec_op2|lpm_divide:Mod1 ;
++------------------------+----------------+-----------------------------------------------+
+; Parameter Name         ; Value          ; Type                                          ;
++------------------------+----------------+-----------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                       ;
+; LPM_WIDTHD             ; 8              ; Untyped                                       ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_PIPELINE           ; 0              ; Untyped                                       ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                       ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                       ;
+; CBXI_PARAMETER         ; lpm_divide_c2m ; Untyped                                       ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                       ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                       ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                    ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                  ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                  ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                ;
++------------------------+----------------+-----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|lpm_divide:Mod1 ;
++------------------------+----------------+------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                           ;
++------------------------+----------------+------------------------------------------------+
+; LPM_WIDTHN             ; 16             ; Untyped                                        ;
+; LPM_WIDTHD             ; 16             ; Untyped                                        ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                        ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                        ;
+; LPM_PIPELINE           ; 0              ; Untyped                                        ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                        ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                        ;
+; CBXI_PARAMETER         ; lpm_divide_a5m ; Untyped                                        ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                        ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                        ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                     ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                   ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                   ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                 ;
++------------------------+----------------+------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Div0 ;
++------------------------+----------------+-------------------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                              ;
++------------------------+----------------+-------------------------------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                                           ;
+; LPM_WIDTHD             ; 4              ; Untyped                                                           ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                                           ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                                           ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                           ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                                           ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                           ;
+; CBXI_PARAMETER         ; lpm_divide_5am ; Untyped                                                           ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                           ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                           ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                                        ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                                      ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                                      ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                                    ;
++------------------------+----------------+-------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Mod1 ;
++------------------------+----------------+-------------------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                              ;
++------------------------+----------------+-------------------------------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                                           ;
+; LPM_WIDTHD             ; 8              ; Untyped                                                           ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                                           ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                                           ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                           ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                                           ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                           ;
+; CBXI_PARAMETER         ; lpm_divide_c2m ; Untyped                                                           ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                           ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                           ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                                        ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                                      ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                                      ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                                    ;
++------------------------+----------------+-------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dec8_to_7seg:u_dec_op2|lpm_divide:Mod0 ;
++------------------------+----------------+-----------------------------------------------+
+; Parameter Name         ; Value          ; Type                                          ;
++------------------------+----------------+-----------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                       ;
+; LPM_WIDTHD             ; 8              ; Untyped                                       ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_PIPELINE           ; 0              ; Untyped                                       ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                       ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                       ;
+; CBXI_PARAMETER         ; lpm_divide_c2m ; Untyped                                       ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                       ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                       ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                    ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                  ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                  ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                ;
++------------------------+----------------+-----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|lpm_divide:Mod0 ;
++------------------------+----------------+-------------------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                              ;
++------------------------+----------------+-------------------------------------------------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                                                           ;
+; LPM_WIDTHD             ; 8              ; Untyped                                                           ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                                           ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                                           ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                           ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                                           ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                           ;
+; CBXI_PARAMETER         ; lpm_divide_c2m ; Untyped                                                           ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                           ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                           ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                                        ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                                      ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                                      ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                                    ;
++------------------------+----------------+-------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------+
+; Port Connectivity Checks: "central_logic:u_central|dec_shift_reg:u_op2" ;
++-----------+-------+----------+------------------------------------------+
+; Port      ; Type  ; Severity ; Details                                  ;
++-----------+-------+----------+------------------------------------------+
+; max[6..5] ; Input ; Info     ; Stuck at VCC                             ;
+; max[1..0] ; Input ; Info     ; Stuck at VCC                             ;
+; max[4..2] ; Input ; Info     ; Stuck at GND                             ;
+; max[7]    ; Input ; Info     ; Stuck at GND                             ;
++-----------+-------+----------+------------------------------------------+
+
+
++-------------------------------------------------------------------------+
+; Port Connectivity Checks: "central_logic:u_central|dec_shift_reg:u_op1" ;
++-----------+-------+----------+------------------------------------------+
+; Port      ; Type  ; Severity ; Details                                  ;
++-----------+-------+----------+------------------------------------------+
+; max[6..5] ; Input ; Info     ; Stuck at VCC                             ;
+; max[1..0] ; Input ; Info     ; Stuck at VCC                             ;
+; max[4..2] ; Input ; Info     ; Stuck at GND                             ;
+; max[7]    ; Input ; Info     ; Stuck at GND                             ;
++-----------+-------+----------+------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 65                          ;
+;     CLR               ; 12                          ;
+;     ENA CLR           ; 53                          ;
+; arriav_lcell_comb     ; 1670                        ;
+;     arith             ; 808                         ;
+;         0 data inputs ; 164                         ;
+;         1 data inputs ; 85                          ;
+;         2 data inputs ; 74                          ;
+;         3 data inputs ; 241                         ;
+;         4 data inputs ; 219                         ;
+;         5 data inputs ; 25                          ;
+;     extend            ; 1                           ;
+;         7 data inputs ; 1                           ;
+;     normal            ; 783                         ;
+;         1 data inputs ; 5                           ;
+;         2 data inputs ; 317                         ;
+;         3 data inputs ; 175                         ;
+;         4 data inputs ; 204                         ;
+;         5 data inputs ; 52                          ;
+;         6 data inputs ; 30                          ;
+;     shared            ; 78                          ;
+;         0 data inputs ; 29                          ;
+;         1 data inputs ; 27                          ;
+;         2 data inputs ; 19                          ;
+;         4 data inputs ; 3                           ;
+; arriav_mac            ; 1                           ;
+; boundary_port         ; 32                          ;
+;                       ;                             ;
+; Max LUT depth         ; 39.20                       ;
+; Average LUT depth     ; 28.18                       ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:02     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 18.0.0 Build 614 04/24/2018 SJ Lite Edition
+    Info: Processing started: Tue Dec 08 18:47:10 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off calculator -c calculator_top
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
+Info (12021): Found 2 design units, including 1 entities, in source file /users/perry/documents/neeraj/digital_circuits_lab/assignment_3/scancode_decoder.vhd
+    Info (12022): Found design unit 1: scancode_decoder-behav File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/scancode_decoder.vhd Line: 17
+    Info (12023): Found entity 1: scancode_decoder File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/scancode_decoder.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file /users/perry/documents/neeraj/digital_circuits_lab/assignment_3/keyboard.vhd
+    Info (12022): Found design unit 1: keyboard-behav File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/keyboard.vhd Line: 15
+    Info (12023): Found entity 1: keyboard File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/keyboard.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file /users/perry/documents/neeraj/digital_circuits_lab/assignment_3/dec_shift_reg.vhd
+    Info (12022): Found design unit 1: dec_shift_reg-behav File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec_shift_reg.vhd Line: 19
+    Info (12023): Found entity 1: dec_shift_reg File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec_shift_reg.vhd Line: 8
+Info (12021): Found 2 design units, including 1 entities, in source file /users/perry/documents/neeraj/digital_circuits_lab/assignment_3/central_logic.vhd
+    Info (12022): Found design unit 1: central_logic-behav File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/central_logic.vhd Line: 21
+    Info (12023): Found entity 1: central_logic File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/central_logic.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file /users/perry/documents/neeraj/digital_circuits_lab/assignment_3/arithmetic_unit.vhd
+    Info (12022): Found design unit 1: arithmetic_unit-behav File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/arithmetic_unit.vhd Line: 17
+    Info (12023): Found entity 1: arithmetic_unit File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/arithmetic_unit.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file /users/perry/documents/neeraj/digital_circuits_lab/assignment_3/reg.vhd
+    Info (12022): Found design unit 1: reg-behav File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/reg.vhd Line: 13
+    Info (12023): Found entity 1: reg File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/reg.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file /users/perry/documents/neeraj/digital_circuits_lab/assignment_3/oneshot.vhd
+    Info (12022): Found design unit 1: oneshot-behav File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/oneshot.vhd Line: 11
+    Info (12023): Found entity 1: oneshot File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/oneshot.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file /users/perry/documents/neeraj/digital_circuits_lab/assignment_3/dec16_to_7seg.vhd
+    Info (12022): Found design unit 1: dec16_to_7seg-behav File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec16_to_7seg.vhd Line: 16
+    Info (12023): Found entity 1: dec16_to_7seg File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec16_to_7seg.vhd Line: 7
+Info (12021): Found 2 design units, including 1 entities, in source file /users/perry/documents/neeraj/digital_circuits_lab/assignment_3/dec8_to_7seg.vhd
+    Info (12022): Found design unit 1: dec8_to_7seg-behav File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 14
+    Info (12023): Found entity 1: dec8_to_7seg File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 7
+Info (12021): Found 2 design units, including 1 entities, in source file /users/perry/documents/neeraj/digital_circuits_lab/assignment_3/bcd_to_7seg.vhd
+    Info (12022): Found design unit 1: bcd_to_7seg-behav File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/bcd_to_7seg.vhd Line: 12
+    Info (12023): Found entity 1: bcd_to_7seg File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/bcd_to_7seg.vhd Line: 6
+Info (12021): Found 1 design units, including 0 entities, in source file /users/perry/documents/neeraj/digital_circuits_lab/assignment_3/globals.vhd
+    Info (12022): Found design unit 1: globals File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/globals.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file calculator_top.vhd
+    Info (12022): Found design unit 1: calculator_top-behav File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/calculator_top.vhd Line: 18
+    Info (12023): Found entity 1: calculator_top File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/calculator_top.vhd Line: 5
+Info (12127): Elaborating entity "calculator_top" for the top level hierarchy
+Info (12129): Elaborating entity "keyboard" using architecture "A:behav" for hierarchy "keyboard:u_keyboard" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/calculator_top.vhd Line: 48
+Info (12129): Elaborating entity "oneshot" using architecture "A:behav" for hierarchy "keyboard:u_keyboard|oneshot:u_oneshot" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/keyboard.vhd Line: 33
+Info (12129): Elaborating entity "scancode_decoder" using architecture "A:behav" for hierarchy "scancode_decoder:u_decoder" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/calculator_top.vhd Line: 52
+Info (12129): Elaborating entity "central_logic" using architecture "A:behav" for hierarchy "central_logic:u_central" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/calculator_top.vhd Line: 56
+Info (12128): Elaborating entity "dec_shift_reg" for hierarchy "central_logic:u_central|dec_shift_reg:u_op1" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/central_logic.vhd Line: 123
+Info (12129): Elaborating entity "reg" using architecture "A:behav" for hierarchy "central_logic:u_central|dec_shift_reg:u_op1|reg:u_reg" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec_shift_reg.vhd Line: 35
+Info (12129): Elaborating entity "arithmetic_unit" using architecture "A:behav" for hierarchy "central_logic:u_central|arithmetic_unit:u_arith" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/central_logic.vhd Line: 133
+Info (12128): Elaborating entity "dec8_to_7seg" for hierarchy "dec8_to_7seg:u_dec_op1" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/calculator_top.vhd Line: 61
+Info (12129): Elaborating entity "bcd_to_7seg" using architecture "A:behav" for hierarchy "dec8_to_7seg:u_dec_op1|bcd_to_7seg:u_h" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 23
+Info (12129): Elaborating entity "dec16_to_7seg" using architecture "A:behav" for hierarchy "dec16_to_7seg:u_dec_res" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/calculator_top.vhd Line: 67
+Info (12129): Elaborating entity "dec8_to_7seg" using architecture "A:behav" for hierarchy "dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec16_to_7seg.vhd Line: 25
+Info (278001): Inferred 16 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "dec8_to_7seg:u_dec_op1|Div0" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 20
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "dec8_to_7seg:u_dec_op1|Mod1" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 20
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "central_logic:u_central|arithmetic_unit:u_arith|Div0" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/arithmetic_unit.vhd Line: 52
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "dec16_to_7seg:u_dec_res|Div0" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec16_to_7seg.vhd Line: 21
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "dec16_to_7seg:u_dec_res|Mod0" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec16_to_7seg.vhd Line: 21
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|Div0" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 20
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|Mod1" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 20
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "dec8_to_7seg:u_dec_op1|Mod0" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 19
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "dec16_to_7seg:u_dec_res|dec8_to_7seg:u_high|Mod0" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 19
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "dec8_to_7seg:u_dec_op2|Div0" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 20
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "dec8_to_7seg:u_dec_op2|Mod1" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 20
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "dec16_to_7seg:u_dec_res|Mod1" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec16_to_7seg.vhd Line: 22
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|Div0" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 20
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|Mod1" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 20
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "dec8_to_7seg:u_dec_op2|Mod0" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 19
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "dec16_to_7seg:u_dec_res|dec8_to_7seg:u_low|Mod0" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 19
+Info (12130): Elaborated megafunction instantiation "dec8_to_7seg:u_dec_op1|lpm_divide:Div0" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 20
+Info (12133): Instantiated megafunction "dec8_to_7seg:u_dec_op1|lpm_divide:Div0" with the following parameter: File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 20
+    Info (12134): Parameter "LPM_WIDTHN" = "8"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_5am.tdf
+    Info (12023): Found entity 1: lpm_divide_5am File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/lpm_divide_5am.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_bkh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_bkh File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/sign_div_unsign_bkh.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_sse.tdf
+    Info (12023): Found entity 1: alt_u_div_sse File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/alt_u_div_sse.tdf Line: 22
+Info (12130): Elaborated megafunction instantiation "dec8_to_7seg:u_dec_op1|lpm_divide:Mod1" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 20
+Info (12133): Instantiated megafunction "dec8_to_7seg:u_dec_op1|lpm_divide:Mod1" with the following parameter: File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec8_to_7seg.vhd Line: 20
+    Info (12134): Parameter "LPM_WIDTHN" = "8"
+    Info (12134): Parameter "LPM_WIDTHD" = "8"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_c2m.tdf
+    Info (12023): Found entity 1: lpm_divide_c2m File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/lpm_divide_c2m.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_fkh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_fkh File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/sign_div_unsign_fkh.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_4te.tdf
+    Info (12023): Found entity 1: alt_u_div_4te File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/alt_u_div_4te.tdf Line: 22
+Info (12130): Elaborated megafunction instantiation "central_logic:u_central|arithmetic_unit:u_arith|lpm_divide:Div0" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/arithmetic_unit.vhd Line: 52
+Info (12133): Instantiated megafunction "central_logic:u_central|arithmetic_unit:u_arith|lpm_divide:Div0" with the following parameter: File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/arithmetic_unit.vhd Line: 52
+    Info (12134): Parameter "LPM_WIDTHN" = "8"
+    Info (12134): Parameter "LPM_WIDTHD" = "8"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_9am.tdf
+    Info (12023): Found entity 1: lpm_divide_9am File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/lpm_divide_9am.tdf Line: 24
+Info (12130): Elaborated megafunction instantiation "dec16_to_7seg:u_dec_res|lpm_divide:Div0" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec16_to_7seg.vhd Line: 21
+Info (12133): Instantiated megafunction "dec16_to_7seg:u_dec_res|lpm_divide:Div0" with the following parameter: File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec16_to_7seg.vhd Line: 21
+    Info (12134): Parameter "LPM_WIDTHN" = "16"
+    Info (12134): Parameter "LPM_WIDTHD" = "7"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_nbm.tdf
+    Info (12023): Found entity 1: lpm_divide_nbm File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/lpm_divide_nbm.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_tlh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_tlh File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/sign_div_unsign_tlh.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_00f.tdf
+    Info (12023): Found entity 1: alt_u_div_00f File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/alt_u_div_00f.tdf Line: 22
+Info (12130): Elaborated megafunction instantiation "dec16_to_7seg:u_dec_res|lpm_divide:Mod0" File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec16_to_7seg.vhd Line: 21
+Info (12133): Instantiated megafunction "dec16_to_7seg:u_dec_res|lpm_divide:Mod0" with the following parameter: File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/dec16_to_7seg.vhd Line: 21
+    Info (12134): Parameter "LPM_WIDTHN" = "16"
+    Info (12134): Parameter "LPM_WIDTHD" = "16"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_a5m.tdf
+    Info (12023): Found entity 1: lpm_divide_a5m File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/lpm_divide_a5m.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_dnh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_dnh File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/sign_div_unsign_dnh.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_03f.tdf
+    Info (12023): Found entity 1: alt_u_div_03f File: C:/Users/perry/Documents/Neeraj/Digital_Circuits_Lab/Assignment_3/TASK2/db/alt_u_div_03f.tdf Line: 22
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 2 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 1736 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 4 input pins
+    Info (21059): Implemented 28 output pins
+    Info (21061): Implemented 1703 logic cells
+    Info (21062): Implemented 1 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 4960 megabytes
+    Info: Processing ended: Tue Dec 08 18:47:24 2026
+    Info: Elapsed time: 00:00:14
+    Info: Total CPU time (on all processors): 00:00:22
+
+
